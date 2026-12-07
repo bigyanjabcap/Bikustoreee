@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.example.bikuuuuustoreeee.R
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -39,8 +40,14 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.bikuuuuustoreeee.AppUtil
+import com.example.bikuuuuustoreeee.viewmdoel.AuthViewModel
+import com.google.rpc.context.AttributeContext
+
 @Composable
-fun SignUpScreen(modifier: Modifier = Modifier, onSignup: (String, String, String) -> Unit) {
+fun SignUpScreen(modifier: Modifier = Modifier, onSignup: (String, String, String) -> Unit,
+                 authViewModel: AuthViewModel= viewModel()) {
     var email by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -59,7 +66,7 @@ fun SignUpScreen(modifier: Modifier = Modifier, onSignup: (String, String, Strin
         unfocusedContainerColor = Color.Transparent
     )
 
-
+val context = LocalContext.current
 
     Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFFF5F7FC)) {
         Column(
@@ -147,6 +154,14 @@ fun SignUpScreen(modifier: Modifier = Modifier, onSignup: (String, String, Strin
                     val valid = !emailError && !nameError && !passError &&
                             email.isNotBlank() && name.isNotBlank() && password.length >= 6
                     if (valid) onSignup(email, name, password)
+                    authViewModel.signup(email,name,password){sucess,errorMessage->
+if (sucess){
+
+}
+                        else{
+AppUtil.showToast(context = context,"Something went wrong")
+                        }
+                    }
                 },
                 shape = RoundedCornerShape(26.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A649A)),

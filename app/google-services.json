@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "303063133801",
+    "project_id": "bikuuuuustoreeee",
+    "storage_bucket": "bikuuuuustoreeee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:303063133801:android:262bd430f38a7711197cf8",
+        "android_client_info": {
+          "package_name": "com.example.bikuuuuustoreeee"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxn79CqfPTIVjmY74L9PF_1Sn_DBkVfb4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
