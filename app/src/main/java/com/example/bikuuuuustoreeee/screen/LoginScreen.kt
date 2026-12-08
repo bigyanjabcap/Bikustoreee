@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -35,14 +36,21 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import com.example.bikuuuuustoreeee.AppUtil
 import com.example.bikuuuuustoreeee.R
+import com.example.bikuuuuustoreeee.viewmdoel.AuthViewModel
 
 @Composable
-fun LoginScreen(modifier: Modifier = Modifier,onSignup: (String, String)-> Unit) {
+fun LoginScreen(modifier: Modifier = Modifier, onSignup: (String, String)-> Unit,
+                navController: NavHostController, authViewModel: AuthViewModel= viewModel()
+) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var submitted by remember { mutableStateOf(false) }
-
+    var isloading by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     val emailError = submitted && !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()
     val passError = submitted && password.length < 6
@@ -55,9 +63,6 @@ fun LoginScreen(modifier: Modifier = Modifier,onSignup: (String, String)-> Unit)
         focusedContainerColor = Color.Transparent,
         unfocusedContainerColor = Color.Transparent
     )
-
-
-
     Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFFF5F7FC)) {
         Column(
             modifier = Modifier
@@ -126,18 +131,34 @@ fun LoginScreen(modifier: Modifier = Modifier,onSignup: (String, String)-> Unit)
 
             Button(
                 onClick = {
+                    isloading=false
+                    authViewModel.login(email,password){sucess,errorMessage->
+                        if (sucess){
+                            isloading =false
+                            navController.navigate("home"){
+                                popUpTo("auth"){inclusive=true}
+                            }
+                        }
+                        else{
+                            isloading =false
+                            AppUtil.showToast(context = context,"Something went wrong")
+                        }
+                    }
                     submitted = true
                     val valid = !emailError  && !passError &&
                             email.isNotBlank() && password.length >= 6
                     if (valid) onSignup(email, password)
+
+
                 },
+                enabled = !isloading,
                 shape = RoundedCornerShape(26.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A649A)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp)
             ) {
-                Text("Login", fontSize = 18.sp, fontWeight = FontWeight.Medium)
+                Text(if (isloading) "Logging in" else "Login", fontSize = 18.sp, fontWeight = FontWeight.Medium)
             }
         }
     }

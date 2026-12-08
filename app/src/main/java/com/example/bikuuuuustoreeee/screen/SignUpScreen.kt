@@ -41,6 +41,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
 import com.example.bikuuuuustoreeee.AppUtil
 import com.example.bikuuuuustoreeee.viewmdoel.AuthViewModel
 
@@ -48,12 +49,15 @@ import com.example.bikuuuuustoreeee.viewmdoel.AuthViewModel
 fun SignUpScreen(
     modifier: Modifier = Modifier,
     onSignup: (String, String, String) -> Unit,
-    authViewModel: AuthViewModel = viewModel()
+    navController: NavHostController,
+    authViewModel: AuthViewModel=viewModel()
 ) {
     var email by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var submitted by remember { mutableStateOf(false) }
+    var isloading by remember { mutableStateOf(false) }
+
 
     val emailError = submitted && !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()
     val nameError = submitted && name.isBlank()
@@ -152,35 +156,34 @@ val context = LocalContext.current
 
             Button(
                 onClick = {
+                    isloading = true
                     submitted = true
                     val valid = !emailError && !nameError && !passError &&
                             email.isNotBlank() && name.isNotBlank() && password.length >= 6
                     if (valid) onSignup(email, name, password)
                     authViewModel.signup(email,name,password){sucess,errorMessage->
 if (sucess){
-
+    isloading =false
+navController.navigate("home"){
+    popUpTo("auth"){inclusive=true}
 }
-                        else{
+}
+                         else{
+                            isloading =false
 AppUtil.showToast(context = context,"Something went wrong")
                         }
                     }
+
                 },
+                enabled = !isloading,
                 shape = RoundedCornerShape(26.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A649A)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp)
             ) {
-                Text("Signup", fontSize = 18.sp, fontWeight = FontWeight.Medium)
+                Text(if (isloading) "Creating account" else "Sign Up", fontSize = 18.sp, fontWeight = FontWeight.Medium)
             }
         }
-    }
-}
-
-@Preview(showBackground = true, showSystemUi = true)
-@Composable
-fun SignUpScreenPreview() {
-    MaterialTheme {
-        SignUpScreen(onSignup = { _, _, _ -> })
     }
 }
