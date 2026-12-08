@@ -43,11 +43,13 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.bikuuuuustoreeee.AppUtil
 import com.example.bikuuuuustoreeee.viewmdoel.AuthViewModel
-import com.google.rpc.context.AttributeContext
 
 @Composable
-fun SignUpScreen(modifier: Modifier = Modifier, onSignup: (String, String, String) -> Unit,
-                 authViewModel: AuthViewModel= viewModel()) {
+fun SignUpScreen(
+    modifier: Modifier = Modifier,
+    onSignup: (String, String, String) -> Unit,
+    authViewModel: AuthViewModel = viewModel()
+) {
     var email by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
