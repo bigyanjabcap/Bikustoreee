@@ -9,11 +9,15 @@ import com.example.bikuuuuustoreeee.screen.AuthScreen
 import com.example.bikuuuuustoreeee.screen.HomeScreen
 import com.example.bikuuuuustoreeee.screen.LoginScreen
 import com.example.bikuuuuustoreeee.screen.SignUpScreen
+import com.google.firebase.Firebase
+import com.google.firebase.auth.auth
 
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = "auth") {
+    val loogedin = Firebase.auth.currentUser!=null
+    val firstpage = if (loogedin) "home" else "auth"
+    NavHost(navController = navController, startDestination = firstpage) {
         composable("auth"){
             AuthScreen(modifier,navController)
         }
@@ -27,7 +31,7 @@ fun AppNavigation(modifier: Modifier = Modifier) {
             SignUpScreen(modifier, onSignup = { email, name, password ->{}},navController)
         }
         composable("home") {
-            HomeScreen(modifier)
+            HomeScreen(modifier,navController)
         }
 
     }

@@ -164,7 +164,7 @@ val context = LocalContext.current
                     authViewModel.signup(email,name,password){sucess,errorMessage->
 if (sucess){
     isloading =false
-navController.navigate("home"){
+navController.navigate("login"){
     popUpTo("auth"){inclusive=true}
 }
 }
