@@ -149,7 +149,6 @@ fun LoginScreen(modifier: Modifier = Modifier, onSignup: (String, String)-> Unit
                             email.isNotBlank() && password.length >= 6
                     if (valid) onSignup(email, password)
 
-
                 },
                 enabled = !isloading,
                 shape = RoundedCornerShape(26.dp),
