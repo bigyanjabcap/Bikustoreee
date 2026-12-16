@@ -64,7 +64,6 @@ fun BannerView(modifier: Modifier = Modifier) {
                 )
             }
             Spacer(modifier = Modifier.padding(10.dp))
-
             DotsIndicator(
                 dotCount = bannerlist.size,
                 type = SpringIndicatorType(
