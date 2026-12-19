@@ -29,6 +29,7 @@ import com.google.firebase.firestore.firestore
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
@@ -46,6 +47,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.bikuuuuustoreeee.GlobalNavigation
+
 @Composable
 fun CategoriesView(modifier: Modifier = Modifier) {
 
@@ -113,8 +116,10 @@ fun CategoryItem(
     Card(
         onClick = onClick,
         interactionSource = interactionSource,
-        modifier = modifier
-            .width(100.dp)
+        modifier = modifier.clickable{
+GlobalNavigation.navController.navigate("category/"+categoryModel.id)
+        }
+            .width(100.dp).padding(10.dp)
             .scale(scale),
         shape = RoundedCornerShape(20.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),

@@ -2,9 +2,11 @@ package com.example.bikuuuuustoreeee
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.bikuuuuustoreeee.pages.CategoryProductPage
 import com.example.bikuuuuustoreeee.screen.AuthScreen
 import com.example.bikuuuuustoreeee.screen.HomeScreen
 import com.example.bikuuuuustoreeee.screen.LoginScreen
@@ -15,6 +17,7 @@ import com.google.firebase.auth.auth
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
+    GlobalNavigation.navController = navController
     val loogedin = Firebase.auth.currentUser!=null
     val firstpage = if (loogedin) "home" else "auth"
     NavHost(navController = navController, startDestination = firstpage) {
@@ -34,6 +37,13 @@ fun AppNavigation(modifier: Modifier = Modifier) {
             HomeScreen(modifier,navController)
         }
 
+        composable("category/{categoryId}"){
+            CategoryProductPage(modifier)
+        }
     }
 
+}
+
+object GlobalNavigation {
+    lateinit var navController: NavHostController
 }
