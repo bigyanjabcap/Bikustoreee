@@ -81,5 +81,4 @@ fun BannerView(modifier: Modifier = Modifier) {
                 pagerState = pagerState
             )
         }
-
 }
