@@ -38,7 +38,8 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         }
 
         composable("category/{categoryId}"){
-            CategoryProductPage(modifier)
+            val categoryId = it.arguments?.getString("categoryId")
+            CategoryProductPage(modifier,categoryId?:"")
         }
     }
 

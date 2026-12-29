@@ -5,6 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
-fun CategoryProductPage(modifier: Modifier = Modifier) {
-    Text(text = "Category Product Page")
+fun CategoryProductPage(modifier: Modifier = Modifier,categoryId: String) {
+    Text(text = "Category Product Page:::    "+categoryId)
 }

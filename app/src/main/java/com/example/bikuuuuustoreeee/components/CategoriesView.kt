@@ -75,8 +75,9 @@ CategoryItem(categoryModel = item)
     }
 }
     }
-/*
 
+
+/*
 @Composable
 fun CategoryItem(categoryModel: CategoryModel, modifier: Modifier = Modifier) {
     Card(
@@ -100,27 +101,21 @@ fun CategoryItem(categoryModel: CategoryModel, modifier: Modifier = Modifier) {
  */
 
 
+
+
 @Composable
 fun CategoryItem(
     categoryModel: CategoryModel,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {}
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val isPressed by interactionSource.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.95f else 1f,
-        label = "pressScale"
-    )
 
     Card(
-        onClick = onClick,
-        interactionSource = interactionSource,
+      //  onClick = onClick,
         modifier = modifier.clickable{
 GlobalNavigation.navController.navigate("category/"+categoryModel.id)
         }
-            .width(100.dp).padding(10.dp)
-            .scale(scale),
+            .width(100.dp).padding(10.dp),
         shape = RoundedCornerShape(20.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -167,3 +162,4 @@ GlobalNavigation.navController.navigate("category/"+categoryModel.id)
         }
     }
 }
+
