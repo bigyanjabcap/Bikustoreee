@@ -76,33 +76,6 @@ CategoryItem(categoryModel = item)
 }
     }
 
-
-/*
-@Composable
-fun CategoryItem(categoryModel: CategoryModel, modifier: Modifier = Modifier) {
-    Card(
-        modifier = modifier.padding(20.dp),
-        shape = RoundedCornerShape(20.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFF1F5FF))
-    ) {
-        Column(modifier = modifier, verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally) {
-            AsyncImage(
-                model = categoryModel.imageUrl, contentDescription = categoryModel.name,
-                modifier = Modifier.size(50.dp)
-            )
-            Spacer(modifier = Modifier.height(20.dp))
-            Text(text = categoryModel.name, modifier = Modifier.padding(20.dp))
-        }
-    }
-}
-
- */
-
-
-
-
 @Composable
 fun CategoryItem(
     categoryModel: CategoryModel,
