@@ -13,10 +13,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.bikuuuuustoreeee.components.ProductItemView
 import com.example.bikuuuuustoreeee.components.ProductModel
 import com.example.bikuuuuustoreeee.model.CategoryModel
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
+import java.nio.file.WatchEvent
 import kotlin.collections.emptyList
 
 @Composable
@@ -44,7 +46,7 @@ fun CategoryProductPage(modifier: Modifier = Modifier,categoryId: String) {
 
     LazyColumn(modifier = Modifier.fillMaxWidth().padding(16.dp)){
 items(ProductModelList.value){ item->
-    Text(text = item.title)
+ProductItemView(Modifier,item)
     Spacer(modifier = Modifier.height(20.dp))
 }
     }
