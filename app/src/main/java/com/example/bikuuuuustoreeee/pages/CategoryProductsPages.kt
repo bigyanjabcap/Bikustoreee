@@ -1,5 +1,6 @@
 package com.example.bikuuuuustoreeee.pages
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,7 +25,6 @@ import kotlin.collections.emptyList
 @Composable
 fun CategoryProductPage(modifier: Modifier = Modifier,categoryId: String) {
 
-
     val ProductModelList = remember {
         mutableStateOf<List<ProductModel>>(emptyList())
 
@@ -45,9 +45,16 @@ fun CategoryProductPage(modifier: Modifier = Modifier,categoryId: String) {
     }
 
     LazyColumn(modifier = Modifier.fillMaxWidth().padding(16.dp)){
-items(ProductModelList.value){ item->
-ProductItemView(Modifier,item)
-    Spacer(modifier = Modifier.height(20.dp))
+items(ProductModelList.value.chunked(2)){ rowItems->
+
+    Row {
+        rowItems.forEach {
+            ProductItemView(productModel = it, modifier = Modifier.weight(1f))
+        }
+        if (rowItems.size==1){
+Spacer(modifier = Modifier.weight(1f))
+        }
+    }
 }
     }
 
